@@ -84,7 +84,7 @@ body{
 .greet-wrap{height:min(17vw,14dvh);display:flex;align-items:center;justify-content:center;width:100%}
 .greet{
   font-family:'Marck Script',cursive;
-  font-size:min(13vw,10dvh);
+  font-size:min(11.5vw,10dvh);
   line-height:1.1;
   white-space:nowrap;
   color:var(--rose);
@@ -92,7 +92,58 @@ body{
   transform:translateX(130vw);
   transition:transform 1.2s cubic-bezier(.2,1.15,.3,1);
 }
-.greet.show{transform:translateX(0)}
+body.party .greet{transform:translateX(0)}
+
+.deco{position:fixed;z-index:3;pointer-events:none}
+
+.garlandWrap{
+  top:0;left:0;right:0;display:flex;justify-content:center;
+  padding-top:env(safe-area-inset-top);
+  transform:translateY(-130%);
+  transition:transform 1s cubic-bezier(.2,1.2,.3,1) .2s;
+}
+.garlandWrap svg{display:block;width:min(100vw,70dvh);height:auto;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+body.party .garlandWrap{transform:none}
+
+.bunch{
+  bottom:0;width:min(24vw,84px);
+  transform:translateY(130%);
+  transition:transform 1.4s cubic-bezier(.2,1.1,.3,1) .5s;
+}
+.bunch.left{left:-2px}
+.bunch.right{right:-2px}
+.bunch .swing{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:swing 3.6s ease-in-out infinite alternate}
+.bunch .flip{transform:scaleX(-1)}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+body.party .bunch{transform:none}
+
+.cakeWrap{
+  left:0;right:0;
+  bottom:calc(env(safe-area-inset-bottom) + 1.6dvh);
+  display:flex;justify-content:center;
+  transform:translateX(-130vw);
+  transition:transform 1.3s cubic-bezier(.2,1.1,.3,1) .3s;
+}
+.cakeWrap svg{display:block;width:min(80vw,calc(24dvh*330/220));height:auto;overflow:visible}
+body.party .cakeWrap{transform:none}
+
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+.cutface{opacity:0}
+.slice{transform-box:view-box;transform-origin:195px 178px}
+body.party .slice{animation:serve 1.5s cubic-bezier(.45,0,.25,1) 2.4s forwards}
+body.party .cutface{animation:fadein .3s ease 2.5s forwards}
+@keyframes serve{
+  0%{transform:translate(0,0) rotate(0)}
+  45%{transform:translate(26px,-26px) rotate(-5deg)}
+  100%{transform:translate(62px,0) rotate(3deg)}
+}
+@keyframes fadein{to{opacity:1}}
+
+@media (orientation:landscape) and (max-height:520px){
+  .cakeWrap{display:none}
+}
 
 #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
@@ -116,7 +167,7 @@ body{
 @keyframes pulse{50%{transform:scale(1.06)}}
 
 @media (prefers-reduced-motion:reduce){
-  .balloon,.heart,.blob,.spark{animation-play-state:paused}
+  .balloon,.heart,.blob,.spark,.flame,.swing,.garlandWrap svg{animation-play-state:paused}
   .start button{animation:none}
 }
 </style>
@@ -133,6 +184,86 @@ body{
   <div class="greet-wrap"><div class="greet" id="greet">С днём рождения!</div></div>
 </main>
 
+<div class="deco garlandWrap" id="garland"></div>
+<div class="deco bunch left" id="bunchL"></div>
+<div class="deco bunch right" id="bunchR"></div>
+
+<div class="deco cakeWrap">
+  <svg viewBox="0 0 330 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffc9d9"/><stop offset="1" stop-color="#ff9db9"/>
+      </linearGradient>
+      <linearGradient id="gSponge" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff6e3"/><stop offset="1" stop-color="#ffdcae"/>
+      </linearGradient>
+      <clipPath id="clipMain"><rect x="0" y="0" width="168" height="220"/></clipPath>
+      <clipPath id="clipSlice"><rect x="168" y="0" width="162" height="220"/></clipPath>
+      <g id="cakeBody">
+        <rect x="20" y="118" width="200" height="60" rx="12" fill="url(#gPink)"/>
+        <rect x="20" y="146" width="200" height="6" fill="#fff6ea"/>
+        <circle cx="40" cy="164" r="2.3" fill="#fff"/><circle cx="58" cy="136" r="2.3" fill="#ffe08a"/>
+        <circle cx="76" cy="166" r="2.3" fill="#cdb8ff"/><circle cx="96" cy="138" r="2.3" fill="#fff"/>
+        <circle cx="114" cy="165" r="2.3" fill="#a8e6cf"/><circle cx="132" cy="137" r="2.3" fill="#ffe08a"/>
+        <circle cx="150" cy="166" r="2.3" fill="#fff"/><circle cx="178" cy="137" r="2.3" fill="#cdb8ff"/>
+        <circle cx="194" cy="165" r="2.3" fill="#ffe08a"/><circle cx="208" cy="138" r="2.3" fill="#a8e6cf"/>
+        <path transform="translate(95 160)" d="M0 8 C -14 -2 -10 -12 0 -5 C 10 -12 14 -2 0 8Z" fill="#fff" opacity=".9"/>
+        <path transform="translate(185 160)" d="M0 8 C -14 -2 -10 -12 0 -5 C 10 -12 14 -2 0 8Z" fill="#fff" opacity=".9"/>
+        <rect x="20" y="118" width="200" height="12" rx="6" fill="#fffaf4"/>
+        <circle cx="30" cy="130" r="9" fill="#fffaf4"/><circle cx="48" cy="131" r="9" fill="#fffaf4"/>
+        <circle cx="66" cy="130" r="9" fill="#fffaf4"/><circle cx="84" cy="132" r="9" fill="#fffaf4"/>
+        <circle cx="102" cy="130" r="9" fill="#fffaf4"/><circle cx="120" cy="131" r="9" fill="#fffaf4"/>
+        <circle cx="138" cy="130" r="9" fill="#fffaf4"/><circle cx="156" cy="132" r="9" fill="#fffaf4"/>
+        <circle cx="174" cy="130" r="9" fill="#fffaf4"/><circle cx="192" cy="131" r="9" fill="#fffaf4"/>
+        <circle cx="210" cy="130" r="9" fill="#fffaf4"/>
+
+        <rect x="52" y="66" width="136" height="54" rx="10" fill="url(#gSponge)"/>
+        <rect x="52" y="94" width="136" height="7" fill="#ffb3c9"/>
+        <circle cx="76" cy="110" r="2.3" fill="#ffb3c9"/><circle cx="104" cy="112" r="2.3" fill="#cdb8ff"/>
+        <circle cx="132" cy="110" r="2.3" fill="#ffb3c9"/><circle cx="160" cy="112" r="2.3" fill="#a8e6cf"/>
+        <rect x="52" y="66" width="136" height="12" rx="6" fill="#fff"/>
+        <circle cx="60" cy="78" r="8" fill="#fff"/><circle cx="76" cy="80" r="8" fill="#fff"/>
+        <circle cx="92" cy="78" r="8" fill="#fff"/><circle cx="108" cy="80" r="8" fill="#fff"/>
+        <circle cx="124" cy="78" r="8" fill="#fff"/><circle cx="140" cy="80" r="8" fill="#fff"/>
+        <circle cx="156" cy="78" r="8" fill="#fff"/><circle cx="172" cy="80" r="8" fill="#fff"/>
+        <circle cx="180" cy="78" r="8" fill="#fff"/>
+
+        <rect x="89" y="40" width="6" height="26" rx="2" fill="#a8e6cf"/>
+        <rect x="117" y="40" width="6" height="26" rx="2" fill="#cdb8ff"/>
+        <rect x="145" y="40" width="6" height="26" rx="2" fill="#ffd966"/>
+        <g class="flame"><ellipse cx="92" cy="32" rx="4.5" ry="8" fill="#ffcf5c"/><ellipse cx="92" cy="34" rx="2.2" ry="4.5" fill="#fff6c9"/></g>
+        <g class="flame"><ellipse cx="120" cy="32" rx="4.5" ry="8" fill="#ffcf5c"/><ellipse cx="120" cy="34" rx="2.2" ry="4.5" fill="#fff6c9"/></g>
+        <g class="flame"><ellipse cx="148" cy="32" rx="4.5" ry="8" fill="#ffcf5c"/><ellipse cx="148" cy="34" rx="2.2" ry="4.5" fill="#fff6c9"/></g>
+
+        <g transform="translate(36 106)">
+          <path d="M0 -8 C 11 -8 13 4 0 13 C -13 4 -11 -8 0 -8Z" fill="#f0587f"/>
+          <path d="M-6 -9 L0 -5 L6 -9 L0 -13Z" fill="#7bc89c"/>
+          <circle cx="-3" cy="-1" r=".9" fill="#ffe3ea"/><circle cx="3" cy="0" r=".9" fill="#ffe3ea"/><circle cx="0" cy="5" r=".9" fill="#ffe3ea"/>
+        </g>
+        <g transform="translate(206 106)">
+          <path d="M0 -8 C 11 -8 13 4 0 13 C -13 4 -11 -8 0 -8Z" fill="#f0587f"/>
+          <path d="M-6 -9 L0 -5 L6 -9 L0 -13Z" fill="#7bc89c"/>
+          <circle cx="-3" cy="-1" r=".9" fill="#ffe3ea"/><circle cx="3" cy="0" r=".9" fill="#ffe3ea"/><circle cx="0" cy="5" r=".9" fill="#ffe3ea"/>
+        </g>
+      </g>
+    </defs>
+
+    <ellipse cx="165" cy="192" rx="150" ry="12" fill="#6b3f56" opacity=".08"/>
+    <ellipse cx="165" cy="182" rx="158" ry="14" fill="#fff" stroke="#f4d3df" stroke-width="2"/>
+    <ellipse cx="165" cy="182" rx="140" ry="10" fill="none" stroke="#f9e3ea" stroke-width="1.5"/>
+
+    <g clip-path="url(#clipMain)"><use href="#cakeBody"/></g>
+    <rect class="cutface" x="163" y="118" width="5" height="60" fill="#ffe7c2"/>
+    <rect class="cutface" x="163" y="66" width="5" height="54" fill="#ffe7c2"/>
+
+    <g class="slice">
+      <g clip-path="url(#clipSlice)"><use href="#cakeBody"/></g>
+      <rect class="cutface" x="168" y="118" width="5" height="60" fill="#ffe7c2"/>
+      <rect class="cutface" x="168" y="66" width="5" height="54" fill="#ffe7c2"/>
+    </g>
+  </svg>
+</div>
+
 <canvas id="confetti"></canvas>
 
 <div class="start" id="start">
@@ -141,7 +272,7 @@ body{
 </div>
 
 <script>
-const GREETING_TIME = 20; // секунда видео, на которой появляется надпись и конфетти
+const GREETING_TIME = 20; // секунда видео, на которой появляется надпись, торт и конфетти
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -157,20 +288,47 @@ for (let i = 0; i < 14; i++) {
   b.style.cssText = `left:${rand(-3, 94)}%;width:${s}px;height:${s * 1.22}px;background:${balloonColors[i % balloonColors.length]};animation-duration:${rand(15, 28)}s;animation-delay:${-rand(0, 28)}s;--sway:${rand(-35, 35)}px`;
   sky.appendChild(b);
 }
-for (let i = 0; i < 9; i++) {
+for (let i = 0; i < 16; i++) {
   const h = document.createElement('div');
   h.className = 'heart';
-  h.textContent = '♥';
+  h.textContent = i % 2 ? '♥' : '★';
   h.style.cssText = `left:${rand(0, 96)}%;font-size:${rand(14, 28)}px;color:${pick(heartColors)};animation-duration:${rand(20, 34)}s;animation-delay:${-rand(0, 34)}s;--sway:${rand(-25, 25)}px`;
   sky.appendChild(h);
 }
-for (let i = 0; i < 24; i++) {
+for (let i = 0; i < 26; i++) {
   const s = document.createElement('div');
   s.className = 'spark';
   s.textContent = '✦';
   s.style.cssText = `left:${rand(0, 97)}%;top:${rand(0, 95)}%;font-size:${rand(10, 24)}px;animation-duration:${rand(1.6, 4)}s;animation-delay:${-rand(0, 4)}s`;
   sky.appendChild(s);
 }
+
+const flagColors = ['#ffb3c6', '#ffd9a8', '#cdb8ff', '#a8e6cf', '#ffe08a'];
+let garland = '<path d="M0 4 Q100 70 200 4 Q300 70 400 4" fill="none" stroke="#b98aa0" stroke-width="1.5"/>';
+let n = 0;
+for (const off of [0, 200]) {
+  for (let i = 1; i < 10; i++) {
+    const t = i / 10;
+    const x = off + 200 * t;
+    const y = 4 * ((1 - t) ** 2 + t ** 2) + 140 * t * (1 - t);
+    garland += `<polygon points="${x - 8},${y} ${x + 8},${y} ${x},${y + 18}" fill="${flagColors[n++ % flagColors.length]}"/>`;
+  }
+}
+document.getElementById('garland').innerHTML = `<svg viewBox="0 0 400 80">${garland}</svg>`;
+
+function bunch(c, flip) {
+  return `<div class="${flip ? 'flip' : ''}"><svg class="swing" viewBox="0 0 90 150">
+    <path d="M28 68 L45 148 M60 59 L45 148 M46 100 L45 148" stroke="#b98aa0" stroke-width="1.2" fill="none"/>
+    <ellipse cx="28" cy="42" rx="22" ry="27" fill="${c[0]}"/>
+    <ellipse cx="60" cy="34" rx="20" ry="25" fill="${c[1]}"/>
+    <ellipse cx="46" cy="74" rx="21" ry="26" fill="${c[2]}"/>
+    <ellipse cx="20" cy="32" rx="5" ry="8" fill="#fff" opacity=".5" transform="rotate(20 20 32)"/>
+    <ellipse cx="53" cy="25" rx="4.5" ry="7" fill="#fff" opacity=".5" transform="rotate(20 53 25)"/>
+    <ellipse cx="38" cy="64" rx="4.5" ry="7" fill="#fff" opacity=".5" transform="rotate(20 38 64)"/>
+  </svg></div>`;
+}
+document.getElementById('bunchL').innerHTML = bunch(['#ffb3c6', '#cdb8ff', '#ffe08a'], false);
+document.getElementById('bunchR').innerHTML = bunch(['#a8e6cf', '#ffc9a8', '#ffb3c6'], true);
 
 const cv = document.getElementById('confetti');
 const cx = cv.getContext('2d');
@@ -251,19 +409,18 @@ function burst() {
 }
 
 const video = document.getElementById('video');
-const greet = document.getElementById('greet');
 let shown = false;
 
-function setGreeting(on) {
+function setParty(on) {
   if (on === shown) return;
   shown = on;
-  greet.classList.toggle('show', on);
+  document.body.classList.toggle('party', on);
   if (on) burst();
 }
 
 video.addEventListener('timeupdate', () => {
-  if (video.currentTime >= GREETING_TIME) setGreeting(true);
-  else if (video.currentTime < GREETING_TIME - 1) setGreeting(false);
+  if (video.currentTime >= GREETING_TIME) setParty(true);
+  else if (video.currentTime < GREETING_TIME - 1) setParty(false);
 });
 
 document.getElementById('startBtn').addEventListener('click', () => {
@@ -273,4 +430,3 @@ document.getElementById('startBtn').addEventListener('click', () => {
 </script>
 </body>
 </html>
-
