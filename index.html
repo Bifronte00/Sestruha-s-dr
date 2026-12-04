@@ -14,19 +14,25 @@
   --lav:#e6dcff;
   --rose:#ee7f9f;
   --ink:#6b3f56;
+  --gold:#e8c777;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{
   height:100vh;height:100dvh;
-  background:linear-gradient(160deg,var(--blush) 0%,var(--peach) 48%,var(--lav) 100%);
+  background:radial-gradient(ellipse at 50% 38%,#2b1219 0%,#150a0e 55%,#0a0507 100%);
   font-family:'Nunito',system-ui,sans-serif;
   color:var(--ink);
   position:relative;
   -webkit-tap-highlight-color:transparent;
 }
 
-.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.sky{
+  position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;
+  background:linear-gradient(160deg,var(--blush) 0%,var(--peach) 48%,var(--lav) 100%);
+  opacity:0;transition:opacity .5s ease;
+}
+body.party .sky{opacity:1}
 .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
 .blob.a{width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:#ffc2d4}
 .blob.b{width:55vmax;height:55vmax;right:-22vmax;bottom:-20vmax;background:#cbb8ff;animation-duration:24s}
@@ -63,20 +69,56 @@ body{
 .spark{position:absolute;color:#fff;animation:twinkle ease-in-out infinite alternate;text-shadow:0 0 8px rgba(255,255,255,.9)}
 @keyframes twinkle{from{opacity:.15;transform:scale(.6) rotate(0)}to{opacity:1;transform:scale(1.15) rotate(25deg)}}
 
+.curtain{
+  position:fixed;top:0;bottom:0;width:51vw;z-index:1;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(0,0,0,0) 3.5vw,rgba(255,255,255,.08) 5vw,rgba(0,0,0,0) 7vw,rgba(0,0,0,.38) 9vw),
+    linear-gradient(180deg,#8a1224 0%,#650a18 55%,#3e0610 100%);
+  box-shadow:0 0 36px rgba(0,0,0,.7);
+  transition:transform 1.5s cubic-bezier(.65,0,.25,1);
+}
+.curtain.l{left:0}
+.curtain.r{right:0}
+body.opened .curtain.l{transform:translateX(-41vw)}
+body.opened .curtain.r{transform:translateX(41vw)}
+body.party .curtain.l{transform:translateX(-130%);transition-duration:.9s;transition-timing-function:cubic-bezier(.5,0,.2,1)}
+body.party .curtain.r{transform:translateX(130%);transition-duration:.9s;transition-timing-function:cubic-bezier(.5,0,.2,1)}
+
+.valance{
+  position:fixed;top:0;left:0;right:0;z-index:3;pointer-events:none;
+  height:min(11vw,8dvh);
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 3vw,rgba(255,255,255,.07) 4.5vw,rgba(0,0,0,0) 6vw,rgba(0,0,0,.3) 8vw),
+    linear-gradient(180deg,#99152a,#5f0916);
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 8px 20px rgba(0,0,0,.55);
+  transition:transform 1.2s ease;
+}
+body.party .valance{transform:translateY(-150%);transition-duration:.7s}
+
 .stage{
   position:relative;z-index:2;
   height:100%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:2.5dvh;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  opacity:0;
+  transition:opacity 1.1s ease .9s;
 }
+body.opened .stage{opacity:1}
 .player{
-  width:min(92vw,calc(58dvh*16/9));
+  width:min(84vw,calc(58dvh*16/9));
   aspect-ratio:16/9;
   border-radius:20px;
-  border:6px solid rgba(255,255,255,.9);
+  border:6px solid #3a1c22;
   background:#000;
   overflow:hidden;
+  box-shadow:0 0 70px rgba(255,226,170,.16),0 22px 50px rgba(0,0,0,.75);
+  transition:border-color .6s ease,box-shadow .6s ease,width .6s ease;
+}
+body.party .player{
+  width:min(92vw,calc(58dvh*16/9));
+  border-color:rgba(255,255,255,.9);
   box-shadow:0 18px 50px rgba(160,80,120,.3),0 0 0 10px rgba(255,255,255,.25);
 }
 .player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
@@ -145,26 +187,61 @@ body.party .cutface{animation:fadein .3s ease 2.5s forwards}
   .cakeWrap{display:none}
 }
 
+.spot{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  mix-blend-mode:screen;filter:blur(16px);
+  opacity:0;transition:opacity .3s ease;
+}
+.spot i{position:absolute;inset:0}
+.spot.l i{
+  background:radial-gradient(circle at 6vw 2dvh,rgba(255,238,195,.34),rgba(255,238,195,.1) 45%,rgba(255,238,195,0) 78%);
+  clip-path:polygon(calc(6vw - 8px) calc(1.2dvh + 12px),calc(6vw + 8px) calc(1.2dvh + 12px),84% 40%,40% 74%);
+}
+.spot.r i{
+  background:radial-gradient(circle at 94vw 2dvh,rgba(255,238,195,.34),rgba(255,238,195,.1) 45%,rgba(255,238,195,0) 78%);
+  clip-path:polygon(calc(94vw + 8px) calc(1.2dvh + 12px),calc(94vw - 8px) calc(1.2dvh + 12px),16% 40%,60% 74%);
+}
+.lamp{
+  position:fixed;top:1.2dvh;z-index:3;width:28px;height:28px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fffbe8 0 34%,#2a2024 38% 100%);
+  box-shadow:0 0 20px 8px rgba(255,235,180,.5);
+  opacity:0;transition:opacity .3s ease;
+}
+.lamp.l{left:calc(6vw - 14px)}
+.lamp.r{left:calc(94vw - 14px)}
+body.opened .spot,body.opened .lamp{opacity:1;transition:opacity 1.6s ease 1.6s}
+body.party .spot,body.party .lamp{opacity:0;transition:opacity .25s ease}
+
 #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+.flash{
+  position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 45%,#fff 0%,rgba(255,232,240,.92) 40%,rgba(255,205,225,.6) 100%);
+}
+body.party .flash{animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:0}12%{opacity:.9}100%{opacity:0}}
 
 .start{
   position:fixed;inset:0;z-index:5;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3dvh;
-  background:rgba(255,240,245,.5);
-  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
-  transition:opacity .8s ease,visibility .8s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4dvh;
+  transition:opacity .6s ease,visibility .6s;
   text-align:center;padding:0 8vw;
 }
 .start.hide{opacity:0;visibility:hidden;pointer-events:none}
-.start p{font-weight:800;font-size:min(5vw,3.4dvh);letter-spacing:.01em}
-.start button{
-  font-family:'Marck Script',cursive;font-size:min(9vw,6dvh);
-  padding:.35em 1.1em .4em;border:0;border-radius:999px;
-  background:var(--rose);color:#fff;
-  box-shadow:0 10px 28px rgba(238,127,159,.5);
-  animation:pulse 2s ease-in-out infinite;cursor:pointer;
+.start p{
+  font-family:'Marck Script',cursive;
+  font-size:min(12vw,8dvh);line-height:1.15;
+  color:#fbe9bd;
+  text-shadow:0 2px 0 rgba(90,10,22,.8),0 0 24px rgba(255,214,140,.45);
 }
-@keyframes pulse{50%{transform:scale(1.06)}}
+.start button{
+  font-family:'Marck Script',cursive;font-size:min(8vw,5.5dvh);
+  padding:.35em 1.1em .4em;border:0;border-radius:999px;
+  background:linear-gradient(180deg,#f6dc98,#d9a94a);color:#5b0914;
+  box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:pulse 2.4s ease-in-out infinite;cursor:pointer;
+}
+@keyframes pulse{50%{transform:scale(1.05)}}
 
 @media (prefers-reduced-motion:reduce){
   .balloon,.heart,.blob,.spark,.flame,.swing,.garlandWrap svg{animation-play-state:paused}
@@ -176,6 +253,10 @@ body.party .cutface{animation:fadein .3s ease 2.5s forwards}
 <div class="sky" id="sky">
   <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
 </div>
+
+<div class="curtain l"></div>
+<div class="curtain r"></div>
+<div class="valance"></div>
 
 <main class="stage">
   <div class="player">
@@ -264,15 +345,21 @@ body.party .cutface{animation:fadein .3s ease 2.5s forwards}
   </svg>
 </div>
 
+<div class="spot l"><i></i></div>
+<div class="spot r"><i></i></div>
+<div class="lamp l"></div>
+<div class="lamp r"></div>
+
 <canvas id="confetti"></canvas>
+<div class="flash"></div>
 
 <div class="start" id="start">
-  <p>У меня для тебя кое-что есть</p>
+  <p>У нас есть сюрприз</p>
   <button type="button" id="startBtn">Открыть поздравление</button>
 </div>
 
 <script>
-const GREETING_TIME = 20; // секунда видео, на которой появляется надпись, торт и конфетти
+const GREETING_TIME = 20; // секунда видео, на которой всё "взрывается": фон, надпись, торт, конфетти
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -425,6 +512,7 @@ video.addEventListener('timeupdate', () => {
 
 document.getElementById('startBtn').addEventListener('click', () => {
   document.getElementById('start').classList.add('hide');
+  document.body.classList.add('opened');
   video.play();
 });
 </script>
