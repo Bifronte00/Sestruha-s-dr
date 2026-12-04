@@ -1,17 +1,276 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Скоро здесь будет кое-что особенное</title>
-    <style>
-        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #fdf6f6; color: #333; text-align: center; padding: 20px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С днём рождения!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#ffe4ea;
+  --peach:#ffdcc7;
+  --lav:#e6dcff;
+  --rose:#ee7f9f;
+  --ink:#6b3f56;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  height:100vh;height:100dvh;
+  background:linear-gradient(160deg,var(--blush) 0%,var(--peach) 48%,var(--lav) 100%);
+  font-family:'Nunito',system-ui,sans-serif;
+  color:var(--ink);
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.blob.a{width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:#ffc2d4}
+.blob.b{width:55vmax;height:55vmax;right:-22vmax;bottom:-20vmax;background:#cbb8ff;animation-duration:24s}
+.blob.c{width:40vmax;height:40vmax;left:30%;top:40%;background:#ffe9a8;opacity:.4;animation-duration:30s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,4vmax) scale(1.12)}}
+
+.balloon{
+  position:absolute;bottom:-200px;
+  border-radius:50% 50% 48% 48%/58% 58% 42% 42%;
+  box-shadow:inset -7px -10px 16px rgba(120,60,90,.08);
+  animation:rise linear infinite;
+}
+.balloon::before{
+  content:"";position:absolute;left:20%;top:14%;width:20%;height:26%;
+  background:rgba(255,255,255,.55);border-radius:50%;transform:rotate(25deg);
+}
+.balloon::after{
+  content:"";position:absolute;left:50%;top:100%;width:1.5px;height:70px;
+  background:rgba(107,63,86,.3);
+}
+.heart{position:absolute;bottom:-60px;animation:rise linear infinite;opacity:.8}
+@keyframes rise{
+  0%{transform:translate(0,0) rotate(-3deg)}
+  50%{transform:translate(var(--sway),-60vh) rotate(3deg)}
+  100%{transform:translate(0,calc(-100vh - 320px)) rotate(-3deg)}
+}
+@supports (height:100dvh){
+  @keyframes rise{
+    0%{transform:translate(0,0) rotate(-3deg)}
+    50%{transform:translate(var(--sway),-60dvh) rotate(3deg)}
+    100%{transform:translate(0,calc(-100dvh - 320px)) rotate(-3deg)}
+  }
+}
+.spark{position:absolute;color:#fff;animation:twinkle ease-in-out infinite alternate;text-shadow:0 0 8px rgba(255,255,255,.9)}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6) rotate(0)}to{opacity:1;transform:scale(1.15) rotate(25deg)}}
+
+.stage{
+  position:relative;z-index:2;
+  height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2.5dvh;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.player{
+  width:min(92vw,calc(58dvh*16/9));
+  aspect-ratio:16/9;
+  border-radius:20px;
+  border:6px solid rgba(255,255,255,.9);
+  background:#000;
+  overflow:hidden;
+  box-shadow:0 18px 50px rgba(160,80,120,.3),0 0 0 10px rgba(255,255,255,.25);
+}
+.player video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+
+.greet-wrap{height:min(17vw,14dvh);display:flex;align-items:center;justify-content:center;width:100%}
+.greet{
+  font-family:'Marck Script',cursive;
+  font-size:min(13vw,10dvh);
+  line-height:1.1;
+  white-space:nowrap;
+  color:var(--rose);
+  text-shadow:0 3px 0 #fff,0 10px 24px rgba(238,127,159,.4);
+  transform:translateX(130vw);
+  transition:transform 1.2s cubic-bezier(.2,1.15,.3,1);
+}
+.greet.show{transform:translateX(0)}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+.start{
+  position:fixed;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3dvh;
+  background:rgba(255,240,245,.5);
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  transition:opacity .8s ease,visibility .8s;
+  text-align:center;padding:0 8vw;
+}
+.start.hide{opacity:0;visibility:hidden;pointer-events:none}
+.start p{font-weight:800;font-size:min(5vw,3.4dvh);letter-spacing:.01em}
+.start button{
+  font-family:'Marck Script',cursive;font-size:min(9vw,6dvh);
+  padding:.35em 1.1em .4em;border:0;border-radius:999px;
+  background:var(--rose);color:#fff;
+  box-shadow:0 10px 28px rgba(238,127,159,.5);
+  animation:pulse 2s ease-in-out infinite;cursor:pointer;
+}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+@media (prefers-reduced-motion:reduce){
+  .balloon,.heart,.blob,.spark{animation-play-state:paused}
+  .start button{animation:none}
+}
+</style>
 </head>
 <body>
-    <div>
-        <h1>🎁 Сюрприз готовится...</h1>
-        <p>Загляни сюда в день рождения!</p>
-    </div>
+<div class="sky" id="sky">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+</div>
+
+<main class="stage">
+  <div class="player">
+    <video id="video" src="video.mp4" playsinline controls controlsList="nodownload" preload="auto"></video>
+  </div>
+  <div class="greet-wrap"><div class="greet" id="greet">С днём рождения!</div></div>
+</main>
+
+<canvas id="confetti"></canvas>
+
+<div class="start" id="start">
+  <p>У меня для тебя кое-что есть</p>
+  <button type="button" id="startBtn">Открыть поздравление</button>
+</div>
+
+<script>
+const GREETING_TIME = 20; // секунда видео, на которой появляется надпись и конфетти
+
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+const sky = document.getElementById('sky');
+const balloonColors = ['#ffb3c6', '#ffc9a8', '#cdb8ff', '#a8e6cf', '#ffe08a', '#ff9fb8'];
+const heartColors = ['#ff9fb8', '#ffc2a1', '#c9b5ff', '#ffffff'];
+
+for (let i = 0; i < 14; i++) {
+  const b = document.createElement('div');
+  const s = rand(46, 84);
+  b.className = 'balloon';
+  b.style.cssText = `left:${rand(-3, 94)}%;width:${s}px;height:${s * 1.22}px;background:${balloonColors[i % balloonColors.length]};animation-duration:${rand(15, 28)}s;animation-delay:${-rand(0, 28)}s;--sway:${rand(-35, 35)}px`;
+  sky.appendChild(b);
+}
+for (let i = 0; i < 9; i++) {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = '♥';
+  h.style.cssText = `left:${rand(0, 96)}%;font-size:${rand(14, 28)}px;color:${pick(heartColors)};animation-duration:${rand(20, 34)}s;animation-delay:${-rand(0, 34)}s;--sway:${rand(-25, 25)}px`;
+  sky.appendChild(h);
+}
+for (let i = 0; i < 24; i++) {
+  const s = document.createElement('div');
+  s.className = 'spark';
+  s.textContent = '✦';
+  s.style.cssText = `left:${rand(0, 97)}%;top:${rand(0, 95)}%;font-size:${rand(10, 24)}px;animation-duration:${rand(1.6, 4)}s;animation-delay:${-rand(0, 4)}s`;
+  sky.appendChild(s);
+}
+
+const cv = document.getElementById('confetti');
+const cx = cv.getContext('2d');
+const colors = ['#ff8fab', '#ffb199', '#b9a3ff', '#8fdcb9', '#ffd966', '#ffffff', '#ff6f91'];
+let W, H, parts = [], running = false, trickleUntil = 0;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+window.addEventListener('resize', resize);
+
+function spawn(left) {
+  parts.push({
+    x: left ? -10 : W + 10,
+    y: rand(H * 0.35, H * 0.95),
+    vx: (left ? 1 : -1) * rand(4, 13),
+    vy: rand(-18, -6),
+    w: rand(6, 11),
+    h: rand(10, 17),
+    r: rand(0, 6.28),
+    vr: rand(-0.3, 0.3),
+    t: rand(0, 20),
+    c: pick(colors),
+    round: Math.random() < 0.2
+  });
+}
+
+function frame(now) {
+  cx.clearRect(0, 0, W, H);
+  if (now < trickleUntil && Math.random() < 0.5) {
+    spawn(true);
+    spawn(false);
+  }
+  parts = parts.filter(p => p.y < H + 30);
+  for (const p of parts) {
+    p.vx *= 0.985;
+    p.vy += 0.28;
+    p.t += 1;
+    p.x += p.vx + Math.sin(p.t * 0.1) * 0.6;
+    p.y += p.vy * 0.8;
+    p.r += p.vr;
+    cx.save();
+    cx.translate(p.x, p.y);
+    cx.rotate(p.r);
+    cx.fillStyle = p.c;
+    if (p.round) {
+      cx.beginPath();
+      cx.arc(0, 0, p.w / 2, 0, 6.28);
+      cx.fill();
+    } else {
+      cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.t * 0.12)) + 1);
+    }
+    cx.restore();
+  }
+  if (parts.length || now < trickleUntil) {
+    requestAnimationFrame(frame);
+  } else {
+    running = false;
+  }
+}
+
+function burst() {
+  for (let i = 0; i < 110; i++) {
+    spawn(true);
+    spawn(false);
+  }
+  trickleUntil = performance.now() + 7000;
+  if (!running) {
+    running = true;
+    requestAnimationFrame(frame);
+  }
+}
+
+const video = document.getElementById('video');
+const greet = document.getElementById('greet');
+let shown = false;
+
+function setGreeting(on) {
+  if (on === shown) return;
+  shown = on;
+  greet.classList.toggle('show', on);
+  if (on) burst();
+}
+
+video.addEventListener('timeupdate', () => {
+  if (video.currentTime >= GREETING_TIME) setGreeting(true);
+  else if (video.currentTime < GREETING_TIME - 1) setGreeting(false);
+});
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  document.getElementById('start').classList.add('hide');
+  video.play();
+});
+</script>
 </body>
 </html>
+
